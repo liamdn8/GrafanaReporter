@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: grafana-reporter-backend
+  datasource:
+    url: jdbc:h2:mem:grafana_reporter;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    database-platform: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+server:
+  port: ${SERVER_PORT:8080}
+
+grafana:
+  connections:
+    - name: production
+      url: https://grafana.example.com
+      token: glsa_xxxxxxxxxxxx
+    - name: staging
+      url: https://staging-grafana.example.com
+      token: glsa_yyyyyyyyyyyy

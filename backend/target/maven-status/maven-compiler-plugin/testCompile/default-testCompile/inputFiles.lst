@@ -1,0 +1,8 @@
+/home/liamdn/GrafanaReporter/backend/src/test/java/com/liamdn/grafanareporter/config/GrafanaClientConfigTest.java
+/home/liamdn/GrafanaReporter/backend/src/test/java/com/liamdn/grafanareporter/threshold/TextFieldThresholdStrategyTest.java
+/home/liamdn/GrafanaReporter/backend/src/test/java/com/liamdn/grafanareporter/threshold/NumericFixedThresholdStrategyTest.java
+/home/liamdn/GrafanaReporter/backend/src/test/java/com/liamdn/grafanareporter/ui/controller/AlertHelperTest.java
+/home/liamdn/GrafanaReporter/backend/src/test/java/com/liamdn/grafanareporter/threshold/RelativeComparisonThresholdStrategyTest.java
+/home/liamdn/GrafanaReporter/backend/src/test/java/com/liamdn/grafanareporter/threshold/TableValueResolverTest.java
+/home/liamdn/GrafanaReporter/backend/src/test/java/com/liamdn/grafanareporter/threshold/TableFieldThresholdStrategyTest.java
+/home/liamdn/GrafanaReporter/backend/src/test/java/com/liamdn/grafanareporter/threshold/ThresholdStrategyAdapterTest.java

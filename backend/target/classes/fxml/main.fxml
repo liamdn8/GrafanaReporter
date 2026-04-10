@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.Tab?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.liamdn.grafanareporter.ui.controller.MainController"
+            prefWidth="1200" prefHeight="800">
+
+    <top>
+        <fx:include source="connection-selector.fxml" fx:id="connectionSelector" />
+    </top>
+
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Dashboard" closable="false">
+                    <content>
+                        <fx:include source="dashboard-browser.fxml" fx:id="dashboardBrowser" />
+                    </content>
+                </Tab>
+                <Tab text="Report" closable="false">
+                    <content>
+                        <fx:include source="report-configurator.fxml" fx:id="reportConfigurator" />
+                    </content>
+                </Tab>
+                <Tab text="History" closable="false">
+                    <content>
+                        <fx:include source="report-history.fxml" fx:id="reportHistory" />
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+
+</BorderPane>

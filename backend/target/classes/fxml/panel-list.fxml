@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.liamdn.grafanareporter.ui.controller.PanelListController"
+      spacing="8">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+    </padding>
+
+    <Label fx:id="dashboardTitleLabel" text="" style="-fx-font-weight: bold; -fx-font-size: 14;" />
+
+    <TableView fx:id="panelTableView" editable="true" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="selectColumn" text="Select" prefWidth="60" />
+            <TableColumn fx:id="titleColumn" text="Title" prefWidth="200" />
+            <TableColumn fx:id="typeColumn" text="Type" prefWidth="100" />
+            <TableColumn fx:id="supportedColumn" text="Supported" prefWidth="80" />
+        </columns>
+        <placeholder>
+            <Label text="Select a dashboard to view its panels" />
+        </placeholder>
+    </TableView>
+
+    <Label fx:id="panelStatusLabel" text="" style="-fx-text-fill: gray;" />
+</VBox>

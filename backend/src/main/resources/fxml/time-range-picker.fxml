@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.liamdn.grafanareporter.ui.controller.TimeRangePickerController"
+      spacing="8" alignment="TOP_LEFT">
+    <padding>
+        <Insets top="8" right="10" bottom="8" left="10" />
+    </padding>
+
+    <Label text="Time Range:" style="-fx-font-weight: bold;" />
+
+    <!-- Preset buttons -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Button fx:id="last1HourButton" text="Last 1 hour" onAction="#onLast1Hour" />
+        <Button fx:id="last6HoursButton" text="Last 6 hours" onAction="#onLast6Hours" />
+        <Button fx:id="last24HoursButton" text="Last 24 hours" onAction="#onLast24Hours" />
+        <Button fx:id="last7DaysButton" text="Last 7 days" onAction="#onLast7Days" />
+    </HBox>
+
+    <!-- From date/time -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="From:" prefWidth="35" />
+        <DatePicker fx:id="fromDatePicker" promptText="Start date" prefWidth="150" />
+        <TextField fx:id="fromTimeField" promptText="HH:mm" prefWidth="80" />
+    </HBox>
+
+    <!-- To date/time -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="To:" prefWidth="35" />
+        <DatePicker fx:id="toDatePicker" promptText="End date" prefWidth="150" />
+        <TextField fx:id="toTimeField" promptText="HH:mm" prefWidth="80" />
+    </HBox>
+
+    <!-- Validation error label -->
+    <Label fx:id="validationErrorLabel" text="" style="-fx-text-fill: red;" />
+</VBox>

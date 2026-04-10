@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.liamdn.grafanareporter.ui.controller.ReportConfiguratorController"
+      spacing="10" alignment="TOP_LEFT">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+    </padding>
+
+    <!-- Report Title -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Report Title:" />
+        <TextField fx:id="reportTitleField" promptText="Enter report title" HBox.hgrow="ALWAYS" />
+    </HBox>
+
+    <!-- Selected Panels Table -->
+    <Label text="Selected Panels:" style="-fx-font-weight: bold;" />
+    <TableView fx:id="selectedPanelsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="dashboardColumn" text="Dashboard" prefWidth="200" />
+            <TableColumn fx:id="panelTitleColumn" text="Panel Title" prefWidth="200" />
+            <TableColumn fx:id="thresholdStrategyColumn" text="Threshold Strategy" prefWidth="180" />
+            <TableColumn fx:id="removeColumn" text="" prefWidth="80" />
+        </columns>
+    </TableView>
+
+    <!-- Threshold Editor (included inline) -->
+    <fx:include source="threshold-editor.fxml" fx:id="thresholdEditor" />
+
+    <!-- Time Range Picker (included inline) -->
+    <fx:include source="time-range-picker.fxml" fx:id="timeRangePicker" />
+
+    <!-- Status and Generate -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button fx:id="generateReportButton" text="Generate Report" onAction="#onGenerateReport" />
+        <StackPane>
+            <ProgressIndicator fx:id="progressIndicator" visible="false" prefWidth="24" prefHeight="24" />
+        </StackPane>
+        <Label fx:id="statusLabel" />
+    </HBox>
+</VBox>

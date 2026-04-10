@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.geometry.Insets?>
+
+<SplitPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.liamdn.grafanareporter.ui.controller.DashboardBrowserController"
+           dividerPositions="0.4"
+           orientation="HORIZONTAL">
+
+    <!-- Left side: Dashboard list with search -->
+    <VBox spacing="8">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10" />
+        </padding>
+        <Label text="Dashboards" style="-fx-font-weight: bold; -fx-font-size: 14;" />
+        <TextField fx:id="searchField" promptText="Search dashboards..." />
+        <ListView fx:id="dashboardListView" VBox.vgrow="ALWAYS" />
+        <Label fx:id="statusLabel" text="" style="-fx-text-fill: gray;" />
+    </VBox>
+
+    <!-- Right side: Panel list (loaded via fx:include) -->
+    <fx:include source="panel-list.fxml" fx:id="panelList" />
+
+</SplitPane>

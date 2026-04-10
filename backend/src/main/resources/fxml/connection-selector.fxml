@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.geometry.Insets?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.liamdn.grafanareporter.ui.controller.ConnectionSelectorController"
+      spacing="10" alignment="CENTER_LEFT">
+    <padding>
+        <Insets top="8" right="12" bottom="8" left="12" />
+    </padding>
+    <Label text="Connection:" />
+    <ComboBox fx:id="connectionComboBox" promptText="Select a Grafana connection" prefWidth="250" />
+    <Circle fx:id="healthIndicator" radius="8" fill="GRAY" />
+    <Label fx:id="statusLabel" text="" />
+</HBox>

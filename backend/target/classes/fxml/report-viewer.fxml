@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.web.WebView?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.liamdn.grafanareporter.ui.controller.ReportViewerController"
+      spacing="10" alignment="TOP_LEFT">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10" />
+    </padding>
+
+    <!-- Toolbar -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="reportInfoLabel" text="No report loaded" style="-fx-font-weight: bold;" />
+        <HBox HBox.hgrow="ALWAYS" />
+        <Button fx:id="downloadPdfButton" text="Download PDF" onAction="#onDownloadPdf" disable="true" />
+    </HBox>
+
+    <!-- WebView for HTML report -->
+    <WebView fx:id="webView" VBox.vgrow="ALWAYS" />
+</VBox>

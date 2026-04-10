@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${title}">Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            color: #222;
+            background: #fff;
+            padding: 24px;
+            line-height: 1.5;
+        }
+        .report-header {
+            border-bottom: 2px solid #333;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+        .report-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .report-meta {
+            color: #555;
+            font-size: 12px;
+        }
+        .report-meta span {
+            margin-right: 18px;
+        }
+        /* Summary */
+        .summary {
+            display: table;
+            width: 100%;
+            margin-bottom: 24px;
+            border-collapse: collapse;
+        }
+        .summary-row {
+            display: table-row;
+        }
+        .summary-cell {
+            display: table-cell;
+            text-align: center;
+            padding: 10px 8px;
+            border: 1px solid #ddd;
+            width: 20%;
+        }
+        .summary-count {
+            font-size: 26px;
+            font-weight: bold;
+            display: block;
+        }
+        .summary-label {
+            font-size: 11px;
+            color: #555;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 2px;
+        }
+        .summary-pass { color: #2e7d32; }
+        .summary-fail { color: #c62828; }
+        .summary-manual { color: #e65100; }
+        .summary-not-evaluated { color: #757575; }
+        .summary-unavailable { color: #424242; }
+
+        /* Dashboard group */
+        .dashboard-group {
+            margin-bottom: 28px;
+            page-break-inside: avoid;
+        }
+        .dashboard-title {
+            font-size: 16px;
+            font-weight: bold;
+            background: #f5f5f5;
+            padding: 8px 12px;
+            border-left: 4px solid #1976d2;
+            margin-bottom: 12px;
+        }
+
+        /* Checklist item */
+        .checklist-item {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+        }
+        .item-header {
+            display: table;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+        .item-title {
+            display: table-cell;
+            font-size: 14px;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+        .item-badge-cell {
+            display: table-cell;
+            text-align: right;
+            vertical-align: middle;
+        }
+        .panel-type {
+            font-size: 11px;
+            color: #888;
+            font-weight: normal;
+            margin-left: 8px;
+        }
+
+        /* Status badges */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+        }
+        .badge-pass { background-color: #2e7d32; }
+        .badge-fail { background-color: #c62828; }
+        .badge-manual-review { background-color: #e65100; }
+        .badge-not-evaluated { background-color: #757575; }
+        .badge-unavailable { background-color: #424242; }
+
+        /* Item details */
+        .item-details {
+            font-size: 12px;
+            color: #444;
+            margin-bottom: 8px;
+        }
+        .item-details dt {
+            display: inline;
+            font-weight: bold;
+        }
+        .item-details dt::after {
+            content: ": ";
+        }
+        .item-details dd {
+            display: inline;
+            margin-right: 16px;
+        }
+        .resolution-error {
+            color: #c62828;
+            font-size: 12px;
+            margin-bottom: 8px;
+            padding: 6px 8px;
+            background: #fbe9e7;
+            border-radius: 3px;
+        }
+        .panel-image img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #eee;
+            border-radius: 3px;
+        }
+
+        /* Footer */
+        .report-footer {
+            margin-top: 32px;
+            padding-top: 12px;
+            border-top: 1px solid #ddd;
+            font-size: 11px;
+            color: #999;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Report Header -->
+<div class="report-header">
+    <div class="report-title" th:text="${title}">Report Title</div>
+    <div class="report-meta">
+        <span>Generated: <strong th:text="${generatedAt}">2024-01-01 00:00:00</strong></span>
+        <span>Time Range: <strong th:text="${timeFrom}">2024-01-01 00:00</strong> &mdash; <strong th:text="${timeTo}">2024-01-01 06:00</strong></span>
+    </div>
+</div>
+
+<!-- Summary Counts -->
+<div class="summary">
+    <div class="summary-row">
+        <div class="summary-cell">
+            <span class="summary-count summary-pass" th:text="${passCount}">0</span>
+            <span class="summary-label">Pass</span>
+        </div>
+        <div class="summary-cell">
+            <span class="summary-count summary-fail" th:text="${failCount}">0</span>
+            <span class="summary-label">Fail</span>
+        </div>
+        <div class="summary-cell">
+            <span class="summary-count summary-manual" th:text="${manualReviewCount}">0</span>
+            <span class="summary-label">Manual Review</span>
+        </div>
+        <div class="summary-cell">
+            <span class="summary-count summary-not-evaluated" th:text="${notEvaluatedCount}">0</span>
+            <span class="summary-label">Not Evaluated</span>
+        </div>
+        <div class="summary-cell">
+            <span class="summary-count summary-unavailable" th:text="${unavailableCount}">0</span>
+            <span class="summary-label">Unavailable</span>
+        </div>
+    </div>
+</div>
+
+<!-- Checklist Items Grouped by Dashboard -->
+<div th:each="entry : ${dashboardGroups}">
+    <div class="dashboard-group">
+        <div class="dashboard-title" th:text="${entry.key}">Dashboard Name</div>
+
+        <div class="checklist-item" th:each="item : ${entry.value}">
+            <div class="item-header">
+                <div class="item-title">
+                    <span th:text="${item.panelTitle}">Panel Title</span>
+                    <span class="panel-type" th:text="'(' + ${item.panelType} + ')'"> (stat)</span>
+                </div>
+                <div class="item-badge-cell">
+                    <span class="badge badge-pass" th:if="${item.status == 'PASS'}">Pass</span>
+                    <span class="badge badge-fail" th:if="${item.status == 'FAIL'}">Fail</span>
+                    <span class="badge badge-manual-review" th:if="${item.status == 'MANUAL_REVIEW'}">Manual Review</span>
+                    <span class="badge badge-not-evaluated" th:if="${item.status == 'NOT_EVALUATED'}">Not Evaluated</span>
+                    <span class="badge badge-unavailable" th:if="${item.status == 'UNAVAILABLE'}">Unavailable</span>
+                </div>
+            </div>
+
+            <div class="item-details">
+                <dl th:if="${item.evaluatedValue != null and !item.evaluatedValue.isEmpty()}">
+                    <dt>Value</dt>
+                    <dd th:text="${item.evaluatedValue}">42.5</dd>
+                </dl>
+                <dl th:if="${item.thresholdDescription != null and !item.thresholdDescription.isEmpty()}">
+                    <dt>Threshold</dt>
+                    <dd th:text="${item.thresholdDescription}">&gt;= 90</dd>
+                </dl>
+            </div>
+
+            <div class="resolution-error" th:if="${item.resolutionError != null and !item.resolutionError.isEmpty()}">
+                <strong>Error:</strong> <span th:text="${item.resolutionError}">Resolution error message</span>
+            </div>
+
+            <div class="panel-image" th:if="${item.imageBase64 != null and !item.imageBase64.isEmpty()}">
+                <img th:src="'data:image/png;base64,' + ${item.imageBase64}" alt="Panel screenshot"/>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="report-footer">
+    Generated by Grafana Reporter
+</div>
+
+</body>
+</html>

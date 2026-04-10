@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.liamdn.grafanareporter.ui.controller.ThresholdEditorController"
+      spacing="8" alignment="TOP_LEFT">
+    <padding>
+        <Insets top="5" right="5" bottom="5" left="5" />
+    </padding>
+
+    <Label text="Threshold Configuration:" style="-fx-font-weight: bold;" />
+
+    <!-- Strategy type selector -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Strategy:" />
+        <ComboBox fx:id="strategyTypeCombo" prefWidth="200" />
+    </HBox>
+
+    <!-- Dynamic sub-pane container -->
+    <StackPane fx:id="formContainer">
+
+        <!-- Numeric Fixed Form -->
+        <GridPane fx:id="numericFixedPane" hgap="10" vgap="5" visible="false" managed="false">
+            <Label text="Threshold Value:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="numericThresholdField" promptText="e.g. 90.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label text="Operator:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <ComboBox fx:id="numericOperatorCombo" prefWidth="150" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        </GridPane>
+
+        <!-- Table Field Form -->
+        <VBox fx:id="tableFieldPane" spacing="5" visible="false" managed="false">
+            <Label text="Source:" style="-fx-font-style: italic;" />
+            <GridPane hgap="10" vgap="5">
+                <Label text="Ref Type:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="sourceRefTypeCombo" prefWidth="150" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Panel ID:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="sourcePanelIdField" promptText="Panel ID" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Column:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="sourceColumnField" promptText="Column name" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Row Index/Key:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="sourceRowField" promptText="Row index or key" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label text="Aggregation:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <ComboBox fx:id="sourceAggregationCombo" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            </GridPane>
+            <Label text="Target:" style="-fx-font-style: italic;" />
+            <GridPane hgap="10" vgap="5">
+                <Label text="Ref Type:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="targetRefTypeCombo" prefWidth="150" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Panel ID:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="targetPanelIdField" promptText="Panel ID" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Column:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="targetColumnField" promptText="Column name" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Row Index/Key:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="targetRowField" promptText="Row index or key" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label text="Aggregation:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <ComboBox fx:id="targetAggregationCombo" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            </GridPane>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Operator:" />
+                <ComboBox fx:id="tableOperatorCombo" prefWidth="150" />
+            </HBox>
+        </VBox>
+
+        <!-- Text Field Form -->
+        <GridPane fx:id="textFieldPane" hgap="10" vgap="5" visible="false" managed="false">
+            <Label text="Value:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="textValueField" promptText="Expected text" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label text="Match Type:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <ComboBox fx:id="textMatchTypeCombo" prefWidth="150" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        </GridPane>
+
+        <!-- Relative Comparison Form -->
+        <GridPane fx:id="relativePane" hgap="10" vgap="5" visible="false" managed="false">
+            <Label text="Panel ID A:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="relativePanelIdAField" promptText="Panel ID" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label text="Field Path A:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="relativeFieldPathAField" promptText="Field path" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Panel ID B:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="relativePanelIdBField" promptText="Panel ID" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Field Path B:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <TextField fx:id="relativeFieldPathBField" promptText="Field path" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Operator:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <ComboBox fx:id="relativeOperatorCombo" prefWidth="150" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+        </GridPane>
+
+    </StackPane>
+</VBox>

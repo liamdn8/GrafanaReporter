@@ -1,0 +1,11 @@
+com/liamdn/grafanareporter/threshold/TableFieldThresholdStrategyTest.class
+com/liamdn/grafanareporter/threshold/ThresholdStrategyAdapterTest$2.class
+com/liamdn/grafanareporter/threshold/TableValueResolverTest.class
+com/liamdn/grafanareporter/threshold/RelativeComparisonThresholdStrategyTest.class
+com/liamdn/grafanareporter/ui/controller/AlertHelperTest.class
+com/liamdn/grafanareporter/threshold/NumericFixedThresholdStrategyTest.class
+com/liamdn/grafanareporter/threshold/TextFieldThresholdStrategyTest.class
+com/liamdn/grafanareporter/threshold/ThresholdStrategyAdapterTest$3.class
+com/liamdn/grafanareporter/threshold/ThresholdStrategyAdapterTest$1.class
+com/liamdn/grafanareporter/threshold/ThresholdStrategyAdapterTest.class
+com/liamdn/grafanareporter/config/GrafanaClientConfigTest.class
